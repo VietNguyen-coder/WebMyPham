@@ -1,0 +1,91 @@
+<header class="site-header">
+  <div class="top-bar container">
+    <div class="regions">
+      <select>
+        <option>Việt Nam</option>
+        <option>English</option>
+      </select>
+    </div>
+   <div class="user-links">
+<?php
+  $logged    = !empty($_SESSION['user_id']);
+  $nameEmail = $_SESSION['name'] ?? ($_SESSION['email'] ?? 'Tài khoản');
+  $cartCount = (int)($_SESSION['cart_count'] ?? 0);
+  if ($logged):
+?>
+  <div class="user-logged" style="position:relative;display:inline-block;">
+    <button class="user-trigger" type="button"
+            style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;font-weight:700">
+      <i class="fa-regular fa-user"></i> <span><?= htmlspecialchars($nameEmail) ?></span>
+    </button>
+    <div class="user-menu"
+         style="position:absolute;right:0;top:120%;min-width:240px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-1);display:none;z-index:30">
+      <div class="hello" style="padding:10px 12px;">Xin chào!<br><small><?= htmlspecialchars($_SESSION['email'] ?? '') ?></small></div>
+      <a href="profile.php" style="display:block;padding:10px 12px;border-top:1px solid var(--line);text-decoration:none;color:#111827;">
+        <i class="fa-regular fa-id-card"></i> Tài khoản của tôi</a>
+      <a href="orders.php" style="display:block;padding:10px 12px;border-top:1px solid var(--line);text-decoration:none;color:#111827;">
+        <i class="fa-solid fa-box"></i> Đơn hàng</a>
+      <a href="logout.php" style="display:block;padding:10px 12px;border-top:1px solid var(--line);text-decoration:none;color:#111827;">
+        <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</a>
+    </div>
+  </div>
+  <script>
+    // mở dropdown khi hover
+    (function(){
+      const w = document.currentScript.previousElementSibling; // .user-logged
+      if(!w) return;
+      w.addEventListener('mouseenter',()=>w.querySelector('.user-menu').style.display='block');
+      w.addEventListener('mouseleave',()=>w.querySelector('.user-menu').style.display='none');
+    })();
+  </script>
+  <a href="cart.php">Giỏ hàng <span id="cart-count"><?= $cartCount ?></span></a>
+<?php else: ?>
+  <a href="login.php">Đăng nhập</a>
+  <a href="cart.php">Giỏ hàng <span id="cart-count"><?= $cartCount ?></span></a>
+<?php endif; ?>
+</div>
+
+  </div>
+
+  <div class="header-main container">
+    <a class="logo" href="index.php">yessstyle</a>
+
+    <nav class="nav-menu">
+      <button class="hamburger" id="nav-toggle" aria-label="Mở menu">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <ul id="main-menu" class="menu-list">
+        <li class="dropdown mega">
+          <button class="dropdown-toggle">Mỹ phẩm</button>
+          <div class="mega-panel">
+            <div class="mega-col">
+              <h3 class="mega-title">Trang điểm</h3>
+              <ul class="mega-links">
+                <li><a href="category.php?category=beauty&sub=lips">Son môi</a></li>
+                <li><a href="category.php?category=beauty&sub=eyes">Trang điểm mắt</a></li>
+                <li><a href="category.php?category=beauty&sub=face">Kem nền</a></li>
+              </ul>
+            </div>
+            <div class="mega-col">
+              <h3 class="mega-title">Chăm sóc da</h3>
+              <ul class="mega-links">
+                <li><a href="category.php?category=beauty&sub=cleansers">Sữa rửa mặt</a></li>
+                <li><a href="category.php?category=beauty&sub=serum">Serum</a></li>
+                <li><a href="category.php?category=beauty&sub=moisturizer">Kem dưỡng</a></li>
+                <li><a href="category.php?category=beauty&sub=suncare">Chống nắng</a></li>
+              </ul>
+            </div>
+            <div class="mega-col mega-media">
+              <img src="images/anh/rg2.jpg" alt="Xu hướng làm đẹp">
+              <p>Xu hướng làm đẹp</p>
+            </div>
+          </div>
+        </li>
+        <li><a href="#" onclick="openModal('contactModal')">Liên hệ</a></li>
+      </ul>
+
+      <button class="search-btn" aria-label="Tìm kiếm"><i class="fas fa-search"></i></button>
+    </nav>
+  </div>
+</header>

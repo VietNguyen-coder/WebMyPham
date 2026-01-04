@@ -1,0 +1,1 @@
+<?php echo password_hash('NewStrongPass123', PASSWORD_BCRYPT);
